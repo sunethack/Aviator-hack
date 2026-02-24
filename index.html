@@ -1,0 +1,654 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes">
+    <title>BETWINNER AVIATOR · сигналы</title>
+    <!-- Google Fonts + Font Awesome 6 -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@800;900&family=Rubik:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        /* ГЛОБАЛЬНО */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: #041004;
+            font-family: 'Rubik', sans-serif;
+            color: #e0ffe0;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 12px;
+        }
+
+        /* ДВУХКОЛОНОЧНЫЙ КОНТЕЙНЕР */
+        .app {
+            width: 100%;
+            max-width: 1500px;
+            min-height: 95vh;
+            background: #051005;
+            border: 3px solid #33ff3390;
+            border-radius: 48px;
+            box-shadow: 0 0 80px #11ff1120, inset 0 0 40px #00800040;
+            display: flex;
+            flex-direction: row;
+            overflow: hidden;
+            backdrop-filter: blur(4px);
+            position: relative;
+        }
+
+        /* ЛЕВАЯ ШТОРКА - с анимацией */
+        .left-panel {
+            width: 280px;
+            background: #001800;
+            border-right: 3px solid #22ff22;
+            padding: 25px 20px;
+            display: flex;
+            flex-direction: column;
+            flex-shrink: 0;
+            transition: transform 0.3s ease-in-out;
+            transform: translateX(0);
+            position: relative;
+            z-index: 10;
+        }
+
+        .left-panel.closed {
+            transform: translateX(-100%);
+        }
+
+        /* Кнопка для открытия/закрытия шторки */
+        .toggle-panel-btn {
+            position: absolute;
+            left: 280px;
+            top: 50%;
+            transform: translateY(-50%);
+            background: #1f8b1f;
+            border: 3px solid #55ff55;
+            border-left: none;
+            border-radius: 0 40px 40px 0;
+            width: 40px;
+            height: 100px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            box-shadow: 5px 0 20px #22ff22;
+            z-index: 20;
+            transition: left 0.3s ease-in-out;
+            color: #fff;
+            font-size: 24px;
+        }
+
+        .left-panel.closed + .toggle-panel-btn {
+            left: 0;
+        }
+
+        .toggle-panel-btn i {
+            transition: transform 0.3s;
+        }
+
+        .left-panel.closed + .toggle-panel-btn i {
+            transform: rotate(180deg);
+        }
+
+        /* BETWINNER HACK – текст уменьшен и без смайликов */
+        .betwinner-hack {
+            text-align: center;
+            margin-bottom: 35px;
+        }
+
+        .betwinner-hack .top {
+            font-family: 'Orbitron', sans-serif;
+            font-weight: 900;
+            font-size: 28px; /* значительно меньше */
+            letter-spacing: 2px;
+            background: linear-gradient(145deg, #c6ffa0, #7aff7a);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-shadow: 0 0 20px #22ff22;
+            margin-bottom: 8px;
+        }
+
+        .betwinner-hack .bottom {
+            font-family: 'Orbitron', sans-serif;
+            font-weight: 900;
+            font-size: 26px; /* значительно меньше */
+            letter-spacing: 2px;
+            background: linear-gradient(135deg, #d2ffa0, #aaff80);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-shadow: 0 0 25px #44ff44;
+        }
+
+        /* ПРОМО-СЕКЦИЯ */
+        .promo-section {
+            border-top: 2px dashed #33ff33;
+            padding-top: 25px;
+        }
+
+        .promo-label {
+            font-size: 16px;
+            letter-spacing: 1px;
+            color: #adffad;
+            margin-bottom: 14px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-weight: 600;
+        }
+
+        .promo-label i {
+            font-size: 18px;
+            color: #bbff88;
+        }
+
+        .promo-input {
+            background: #0f2b0f;
+            border: 2px solid #5eff5e;
+            border-radius: 60px;
+            padding: 14px 18px;
+            font-size: 16px;
+            font-weight: 500;
+            color: #e5ffe5;
+            width: 100%;
+            outline: none;
+            box-shadow: inset 0 0 10px #007700, 0 0 20px #22ff2280;
+            margin-bottom: 14px;
+        }
+
+        .promo-input::placeholder {
+            color: #8bc34a;
+        }
+
+        .save-btn {
+            background: #1f8b1f;
+            border: none;
+            border-radius: 60px;
+            padding: 14px 18px;
+            font-size: 20px;
+            font-weight: 700;
+            text-transform: uppercase;
+            color: #001800;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            width: 100%;
+            cursor: pointer;
+            box-shadow: 0 5px 0 #0b420b, 0 0 25px #44ff44;
+            transition: 0.08s;
+            border: 2px solid #b0ffb0;
+        }
+
+        .save-btn:active {
+            transform: translateY(4px);
+            box-shadow: 0 1px 0 #0b420b, 0 0 30px #88ff88;
+        }
+
+        .save-btn i {
+            font-size: 22px;
+            color: #002800;
+        }
+
+        /* ПОЛЕ ДЛЯ СОХРАНЕННОГО ПРОМОКОДА */
+        .saved-promo-box {
+            background: #0f280f;
+            border: 2px solid #66ff66;
+            border-radius: 35px;
+            padding: 14px 15px;
+            margin: 12px 0 8px 0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            box-shadow: 0 0 20px #22ff2260;
+        }
+
+        .saved-promo-label {
+            font-size: 14px;
+            color: #b5ffb5;
+            text-transform: uppercase;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            margin-bottom: 6px;
+        }
+
+        .saved-promo-value {
+            font-family: 'Orbitron', sans-serif;
+            font-weight: 800;
+            font-size: 20px;
+            background: #1d3b1d;
+            padding: 10px 20px;
+            border-radius: 50px;
+            border: 1px solid #88ff88;
+            color: #eeffee;
+            text-shadow: 0 0 8px #66ff66;
+            width: 100%;
+            text-align: center;
+            word-break: break-word;
+        }
+
+        /* ОСНОВНОЙ КОНТЕНТ */
+        .main-content {
+            flex: 1;
+            padding: 30px 30px;
+            display: flex;
+            flex-direction: column;
+            transition: margin-left 0.3s ease-in-out;
+        }
+
+        /* BETWINNER жирный (большой) */
+        .header-bet {
+            font-family: 'Orbitron', sans-serif;
+            font-weight: 900;
+            font-size: 74px;
+            letter-spacing: 2px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 25px;
+            background: linear-gradient(145deg, #dbffb0, #a2ff70);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-shadow: 0 0 50px #33ff77, 0 0 10px #88ff88;
+            line-height: 1.2;
+        }
+
+        .header-bet i {
+            font-size: 84px;
+            color: #fbffb0;
+            -webkit-text-fill-color: initial;
+            filter: drop-shadow(0 0 25px #ffffb0);
+        }
+
+        /* AVIATOR жирный (большой) */
+        .sub-aviator {
+            font-family: 'Orbitron', sans-serif;
+            font-weight: 900;
+            font-size: 58px;
+            letter-spacing: 2px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 25px;
+            background: linear-gradient(135deg, #b0ffb0, #80ff80);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-shadow: 0 0 45px #22ff88, 0 0 12px #aaffaa;
+            margin-top: -8px;
+            margin-bottom: 20px;
+        }
+
+        .sub-aviator i {
+            font-size: 64px;
+            color: #bcffa6;
+            -webkit-text-fill-color: initial;
+            filter: drop-shadow(0 0 20px #adffad);
+        }
+
+        /* СИГНАЛЬНЫЙ БЛОК */
+        .signal-bracket-block {
+            background: #031203;
+            border-radius: 120px;
+            padding: 18px 20px;
+            border: 4px solid #2eff2e;
+            box-shadow: 0 0 80px #00ff8040, inset 0 0 30px #007700;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 16px;
+            flex-wrap: wrap;
+            margin: 15px 0 25px;
+        }
+
+        .bracket-pair {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .bracket-emoji {
+            font-size: 85px;
+            font-weight: 900;
+            color: #ff4d4d;
+            text-shadow: 0 0 45px #ff3737, 0 0 90px #ff0000;
+            line-height: 1;
+        }
+
+        .single-signal {
+            font-family: 'Orbitron', sans-serif;
+            font-weight: 900;
+            font-size: 100px;
+            background: #0e2b0e;
+            padding: 12px 45px;
+            border-radius: 80px;
+            color: #dcffb0;
+            text-shadow: 0 0 60px #6eff6e, 0 0 25px #00cc00;
+            border: 3px solid #55ff55;
+            box-shadow: inset 0 0 30px #00aa00;
+            min-width: 240px;
+            text-align: center;
+            letter-spacing: 6px;
+        }
+
+        /* КНОПКА NEXT */
+        .next-wrapper {
+            display: flex;
+            justify-content: center;
+            margin: 10px 0 30px;
+        }
+
+        .next-btn {
+            background: radial-gradient(circle at 30% 20%, #44ff44, #138013);
+            border: none;
+            border-radius: 100px;
+            padding: 24px 90px;
+            font-family: 'Orbitron', sans-serif;
+            font-weight: 800;
+            font-size: 58px;
+            text-transform: uppercase;
+            color: #001800;
+            text-shadow: 0 2px 25px #eeffee;
+            box-shadow: 0 14px 0 #0a5a0a, 0 10px 60px #55ff55;
+            cursor: pointer;
+            transition: 0.08s;
+            border: 3px solid #beffbe;
+            display: inline-flex;
+            align-items: center;
+            gap: 20px;
+            letter-spacing: 4px;
+        }
+
+        .next-btn:active {
+            transform: translateY(8px);
+            box-shadow: 0 6px 0 #0a5a0a, 0 20px 70px #88ff88;
+        }
+
+        .next-btn i {
+            font-size: 62px;
+            color: #002200;
+        }
+
+        /* ИСТОРИЯ */
+        .history-box {
+            background: #082008dd;
+            backdrop-filter: blur(8px);
+            border-radius: 80px;
+            padding: 18px 20px;
+            border: 3px solid #44dd44;
+            display: flex;
+            align-items: center;
+            justify-content: space-around;
+            margin-top: 5px;
+        }
+
+        .history-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            background: #0f2f0f;
+            padding: 12px 28px;
+            border-radius: 60px;
+            border: 2px solid #7aff7a;
+            font-size: 34px;
+            font-weight: 600;
+            color: #e4ffc0;
+            box-shadow: inset 0 0 12px #1e8f1e;
+        }
+
+        .history-item.current {
+            border: 3px solid #ffff00;
+            box-shadow: 0 0 20px #ffff00;
+        }
+
+        .history-item i {
+            font-size: 36px;
+            color: #b4ff8c;
+            filter: drop-shadow(0 0 10px #adffad);
+        }
+
+        /* АДАПТАЦИЯ */
+        @media (max-width: 1000px) {
+            .app { flex-direction: column; }
+            .left-panel { 
+                width: 100%; 
+                border-right: none; 
+                border-bottom: 3px solid #22ff22; 
+                padding: 20px;
+                transform: translateX(0);
+                position: relative;
+            }
+            .left-panel.closed {
+                transform: translateY(-100%);
+                height: 0;
+                padding: 0;
+                overflow: hidden;
+            }
+            .toggle-panel-btn {
+                left: auto;
+                right: 20px;
+                top: 20px;
+                border-radius: 40px;
+                border: 3px solid #55ff55;
+                width: 50px;
+                height: 50px;
+            }
+            .left-panel.closed + .toggle-panel-btn {
+                left: auto;
+                right: 20px;
+                top: 20px;
+            }
+        }
+
+        @media (max-width: 700px) {
+            .header-bet { font-size: 52px; }
+            .sub-aviator { font-size: 42px; }
+            .single-signal { font-size: 70px; min-width: 180px; }
+            .bracket-emoji { font-size: 60px; }
+            .next-btn { font-size: 44px; padding: 16px 40px; }
+            .history-item { font-size: 26px; padding: 8px 14px; }
+        }
+
+        @media (max-width: 450px) {
+            .betwinner-hack .top { font-size: 24px; }
+            .betwinner-hack .bottom { font-size: 22px; }
+            .header-bet { font-size: 44px; gap: 10px; }
+            .sub-aviator { font-size: 34px; }
+            .single-signal { font-size: 56px; padding: 8px 15px; }
+            .bracket-emoji { font-size: 48px; }
+            .next-btn { font-size: 36px; padding: 12px 24px; }
+            .history-item { font-size: 22px; padding: 6px 10px; }
+        }
+    </style>
+</head>
+<body>
+<div class="app">
+
+    <!-- ЛЕВАЯ ШТОРКА (без смайликов, текст уменьшен) -->
+    <div class="left-panel" id="leftPanel">
+        <div class="betwinner-hack">
+            <div class="top">BETWINNER</div>
+            <div class="bottom">HACK</div>
+        </div>
+
+        <div class="promo-section">
+            <div class="promo-label">
+                <i class="fas fa-ticket-alt"></i> PROMOKOD
+            </div>
+            <input type="text" class="promo-input" placeholder="PROMOKODNI KIRITING..." id="promoInput">
+            <button class="save-btn" id="savePromoBtn">
+                <i class="fas fa-check-circle"></i> SAQLASH
+            </button>
+
+            <!-- ПОЛЕ ДЛЯ СОХРАНЕННОГО ПРОМОКОДА (изначально скрыто) -->
+            <div class="saved-promo-box" id="savedPromoBox" style="display: none;">
+                <div class="saved-promo-label">
+                    <i class="fas fa-lock"></i> SAQLANGAN PROMOKOD
+                </div>
+                <div class="saved-promo-value" id="savedPromoValue">—</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Кнопка для открытия/закрытия шторки -->
+    <div class="toggle-panel-btn" id="togglePanelBtn">
+        <i class="fas fa-chevron-right"></i>
+    </div>
+
+    <!-- ПРАВАЯ ЧАСТЬ -->
+    <div class="main-content" id="mainContent">
+        <!-- BETWINNER с молниями (большие) -->
+        <div class="header-bet">
+            <i class="fas fa-bolt"></i> BETWINNER <i class="fas fa-bolt"></i>
+        </div>
+        <!-- AVIATOR с самолётиками (большие) -->
+        <div class="sub-aviator">
+            <i class="fas fa-paper-plane"></i> AVIATOR <i class="fas fa-fighter-jet"></i>
+        </div>
+
+        <!-- БЛОК СИГНАЛА (две пары скобок и один сигнал) -->
+        <div class="signal-bracket-block">
+            <div class="bracket-pair">
+                <span class="bracket-emoji">&lt;</span>
+                <span class="bracket-emoji">&lt;</span>
+            </div>
+            <span class="single-signal" id="randomSignal">2.67</span>
+            <div class="bracket-pair">
+                <span class="bracket-emoji">&gt;</span>
+                <span class="bracket-emoji">&gt;</span>
+            </div>
+        </div>
+
+        <!-- NEXT -->
+        <div class="next-wrapper">
+            <button class="next-btn" id="nextSignalBtn">
+                <i class="fas fa-forward"></i> NEXT
+            </button>
+        </div>
+
+        <!-- ИСТОРИЯ (первый - текущий сигнал, два других - предыдущие) -->
+        <div class="history-box" id="historyContainer">
+            <div class="history-item current" id="currentHistoryItem">
+                <i class="fas fa-plane"></i> <span class="hist-val" id="currentSignal">2.67</span>
+            </div>
+            <div class="history-item" id="prevHistoryItem1">
+                <i class="fas fa-plane"></i> <span class="hist-val" id="prevSignal1">2.11</span>
+            </div>
+            <div class="history-item" id="prevHistoryItem2">
+                <i class="fas fa-plane"></i> <span class="hist-val" id="prevSignal2">4.30</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    (function() {
+        // Элементы для сигналов
+        const signalSpan = document.getElementById('randomSignal');
+        const nextBtn = document.getElementById('nextSignalBtn');
+        
+        // Элементы истории
+        const currentSignalSpan = document.getElementById('currentSignal');
+        const prevSignal1Span = document.getElementById('prevSignal1');
+        const prevSignal2Span = document.getElementById('prevSignal2');
+
+        // История сигналов: [текущий, предыдущий1, предыдущий2]
+        let historyArray = ['2.67', '2.11', '4.30'];
+
+        function updateHistoryDisplay() {
+            // Обновляем текущий сигнал
+            currentSignalSpan.textContent = historyArray[0];
+            // Обновляем предыдущие
+            prevSignal1Span.textContent = historyArray[1];
+            prevSignal2Span.textContent = historyArray[2];
+        }
+
+        // Генерация от 1.01 до 6.00 (макс кеф 6.00)
+        function randomSignalValue() {
+            let num = (Math.random() * 5 + 1).toFixed(2); // 1.00 до 6.00
+            if (parseFloat(num) > 6.00) num = '6.00';
+            return num;
+        }
+
+        if (nextBtn && signalSpan) {
+            nextBtn.addEventListener('click', function() {
+                const newVal = randomSignalValue();
+                
+                // Обновляем центральный сигнал
+                signalSpan.textContent = newVal;
+                
+                // Обновляем историю: новый сигнал становится текущим, старый текущий уходит в history[1]
+                historyArray = [newVal, historyArray[0], historyArray[1]];
+                
+                // Обновляем отображение истории
+                updateHistoryDisplay();
+
+                // Эффект вспышки
+                signalSpan.style.transition = '0.15s';
+                signalSpan.style.textShadow = '0 0 70px #faffb0, 0 0 30px white';
+                setTimeout(() => {
+                    signalSpan.style.textShadow = '0 0 50px #6eff6e, 0 0 20px #00cc00';
+                }, 150);
+            });
+        }
+
+        // SAQLASH одноразовое сохранение + отображение сохранённого кода
+        const saveBtn = document.getElementById('savePromoBtn');
+        const promoInput = document.getElementById('promoInput');
+        const savedBox = document.getElementById('savedPromoBox');
+        const savedValue = document.getElementById('savedPromoValue');
+
+        let savedOnce = false;
+
+        saveBtn.addEventListener('click', function() {
+            if (savedOnce) {
+                return;
+            }
+
+            const code = promoInput.value.trim();
+            if (code === '') {
+                return;
+            }
+
+            // Сохраняем
+            savedOnce = true;
+            promoInput.disabled = true;
+            promoInput.style.background = '#1e421e';
+            promoInput.style.borderColor = '#88ff88';
+
+            // Показываем блок с сохранённым промокодом и вставляем значение
+            savedBox.style.display = 'flex';
+            savedValue.textContent = code;
+        });
+
+        // Функциональность открытия/закрытия шторки
+        const leftPanel = document.getElementById('leftPanel');
+        const toggleBtn = document.getElementById('togglePanelBtn');
+
+        toggleBtn.addEventListener('click', function() {
+            leftPanel.classList.toggle('closed');
+            
+            // Меняем иконку
+            const icon = toggleBtn.querySelector('i');
+            if (leftPanel.classList.contains('closed')) {
+                icon.classList.remove('fa-chevron-right');
+                icon.classList.add('fa-chevron-left');
+            } else {
+                icon.classList.remove('fa-chevron-left');
+                icon.classList.add('fa-chevron-right');
+            }
+        });
+
+        // Инициализация отображения истории
+        updateHistoryDisplay();
+    })();
+</script>
+</body>
+</html>
